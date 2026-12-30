@@ -9,12 +9,17 @@ const normalise = (path) => path.replace(/\\/g, '/').toLowerCase();
 //  command line's, or a browser's `webkitRelativePath`s. They can start with
 //  any folder, as long as it is the same one.
 const findFiles = (paths, data) => {
-    const normalised = new Map(paths.map((path) => [normalise(path), path])), 
-    // The game's folder is the one that holds the ground's first sheet.
+    const normalised = new Map(paths.map((path) => [normalise(path), path])), depth = (path) => path.split('/').length, expansions = (path) => exports.editions.filter((edition) => edition !== '' &&
+        [...normalised.keys()].some((key) => key.startsWith(`${path}${edition}art/`))).length, 
+    // The game's folder is the one that holds the ground's first sheet. A copy
+    //  deeper down is a backup or a scenario's, and of two games side by side
+    //  the one with more expansions is taken.
     root = [...normalised.keys()]
         .filter((path) => /(^|\/)art\/terrain\/xtgc\.pcx$/.test(path))
         .map((path) => path.slice(0, -'art/terrain/xtgc.pcx'.length))
-        .sort((a, b) => a.length - b.length)[0], sheets = {}, missing = [], palettes = [], units = {}, newest = (file) => {
+        .sort((a, b) => depth(a) - depth(b) || expansions(b) - expansions(a))[0], sheets = {}, missing = [], palettes = [], 
+    // Without a prototype, as a folder can have any name.
+    units = Object.create(null), newest = (file) => {
         const edition = exports.editions.find((edition) => normalised.has(root + edition + normalise(file)));
         return edition === undefined
             ? undefined

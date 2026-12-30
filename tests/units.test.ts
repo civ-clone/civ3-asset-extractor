@@ -1,5 +1,5 @@
 import { chunk, flc, palette, paletteChunk, pixelAt } from './lib/files';
-import { extractAnimation, readUnitAnimations } from '../units';
+import { directions, extractAnimation, readUnitAnimations } from '../units';
 import { expect } from 'chai';
 import { playerKeys } from '../playerColours';
 
@@ -10,6 +10,20 @@ describe('readUnitAnimations', (): void => {
         '[Speed]\r\nDEFAULT=fast.flc\r\n[Animations]\r\nBLANK=\r\nDEFAULT=A Default.flc \r\nRUN=..\\Other\\Run.FLC\r\n[Sound Effects]\r\nRUN=run.wav\r\n'
       )
     ).to.deep.equal({ default: 'A Default.flc', run: '..\\Other\\Run.FLC' });
+  });
+
+  it('leaves out a name that would be a path', (): void => {
+    expect(
+      readUnitAnimations(
+        '[Animations]\n../../out=a.flc\n..\\..\\out=a.flc\n..=a.flc\nC:=a.flc\n__proto__=a.flc\nATTACK1=a.flc\n'
+      )
+    ).to.deep.equal({ attack1: 'a.flc' });
+  });
+});
+
+describe('directions', (): void => {
+  it("is the game's order, anticlockwise from south-west", (): void => {
+    expect(directions.join(' ')).to.equal('sw s se e ne n nw w');
   });
 });
 

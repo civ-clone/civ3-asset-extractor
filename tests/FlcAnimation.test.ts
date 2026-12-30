@@ -109,4 +109,39 @@ describe('FlcAnimation', (): void => {
       second(chunk(7, [1, 0, 0xfe, 0xff, 1, 0, 0, 1, 8, 9]))
     ).to.throw('Corrupt');
   });
+
+  it('refuses more pixels than any animation has', (): void => {
+    expect(() => FlcAnimation.fromBytes(flc(65535, 65535, [[], []]))).to.throw(
+      'too large'
+    );
+    expect(() =>
+      FlcAnimation.fromBytes(flc(4000, 4000, [[], []], { perDirection: 1000 }))
+    ).to.throw('too large');
+  });
+
+  it('refuses sizes and counts that lead nowhere or too far', (): void => {
+    const sized = (size: number) => {
+      const bytes = flc(3, 2, [[], []]);
+
+      bytes.set([size, 0, 0, 0], 128);
+
+      return bytes;
+    };
+
+    expect(() => FlcAnimation.fromBytes(sized(0))).to.throw('Corrupt FLC file');
+    // A run of no pixels, which would never reach the end of its line.
+    expect(() =>
+      FlcAnimation.fromBytes(flc(3, 2, [[chunk(15, [1, 0, 0, 0])], []]))
+    ).to.throw('Corrupt FLC image');
+    // A chunk that goes on past its frame.
+    expect(() =>
+      FlcAnimation.fromBytes(flc(3, 2, [[chunk(16, first, 13)], []]))
+    ).to.throw('Corrupt FLC frame');
+    // A palette of more than 256 colours.
+    expect(() =>
+      FlcAnimation.fromBytes(
+        flc(3, 2, [[chunk(4, [1, 0, 255, 2, 0, 0, 0, 0, 0, 0])], []])
+      )
+    ).to.throw('Corrupt FLC palette');
+  });
 });

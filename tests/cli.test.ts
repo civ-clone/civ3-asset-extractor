@@ -3,6 +3,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  symlinkSync,
   writeFileSync,
 } from 'fs';
 import { dirname, join } from 'path';
@@ -21,6 +22,19 @@ const cli = (...args: string[]) =>
     writeFileSync(join(root, path), bytes);
   };
 
+const ground = pcx(1152, 576, (x) => x % 200),
+  frame = [chunk(16, [5, 100]), paletteChunk()],
+  // A made-up game with only what is needed.
+  game = () => {
+    const root = mkdtempSync(join(tmpdir(), 'civ3-'));
+
+    Object.entries(extractData.files)
+      .filter(([, file]) => !file.optional)
+      .forEach(([path]) => put(root, path, ground));
+
+    return root;
+  };
+
 describe('cli', function (): void {
   this.timeout(20000);
 
@@ -34,14 +48,9 @@ describe('cli', function (): void {
   });
 
   it('writes the sprites, units and metadata', (): void => {
-    const root = mkdtempSync(join(tmpdir(), 'civ3-')),
-      output = join(root, 'out'),
-      ground = pcx(1152, 576, (x) => x % 200),
-      frame = [chunk(16, [5, 100]), paletteChunk()];
+    const root = game(),
+      output = join(root, 'out');
 
-    Object.entries(extractData.files)
-      .filter(([, file]) => !file.optional)
-      .forEach(([path]) => put(root, path, ground));
     put(
       root,
       'Art/Units/Palettes/ntp00.pcx',
@@ -78,5 +87,58 @@ describe('cli', function (): void {
     expect(animated.status, animated.stderr).to.equal(0);
     expect(animated.stdout).to.contain('No gone.flc for mounted man');
     expect(animated.stdout).to.contain('b.flc: ');
+  });
+
+  it('skips what is damaged or would be written twice, and says so', (): void => {
+    const root = game(),
+      output = join(root, 'deep', 'out'),
+      unit = (name: string, extra = '') => {
+        put(
+          root,
+          `Art/Units/${name}/${name}.ini`,
+          `[Animations]\nDEFAULT=a.flc\n${extra}`
+        );
+        put(root, `Art/Units/${name}/a.flc`, flc(2, 1, [frame, frame]));
+      };
+
+    put(root, 'Art/Terrain/marsh.pcx', 'junk');
+    put(root, 'Art/Units/Palettes/ntp00.pcx', 'junk');
+    unit('a b', '../../../../escaped=a.flc\n');
+    unit('a-b');
+
+    const { status, stdout, stderr } = cli('--animations', root, output),
+      metadata = JSON.parse(
+        readFileSync(join(output, 'metadata.json')).toString()
+      );
+
+    expect(status, stderr).to.equal(0);
+    expect(stdout).to.match(/Skipping .*marsh\.pcx: Not a PCX file/);
+    expect(stdout).to.match(/Skipping .*ntp00\.pcx/);
+    expect(stdout).to.contain('units/a-b/default has already been written');
+    expect(metadata.colours.players).to.deep.equal([null]);
+    expect(Object.keys(metadata.units)).to.deep.equal(['units/a-b/default']);
+    expect(existsSync(join(root, 'escaped.png'))).to.equal(false);
+    expect(existsSync(join(root, 'deep', 'escaped.png'))).to.equal(false);
+  });
+
+  it('names a sheet it needs but cannot read', (): void => {
+    const root = game();
+
+    put(root, 'Art/Terrain/xggc.pcx', 'junk');
+
+    const { status, stderr } = cli(root, join(root, 'out'));
+
+    expect(status).to.equal(1);
+    expect(stderr).to.match(/^Can't read .*xggc\.pcx: Not a PCX file\.\n$/);
+  });
+
+  it('follows a linked folder', (): void => {
+    const root = mkdtempSync(join(tmpdir(), 'civ3-'));
+
+    symlinkSync(join(game(), 'Art'), join(root, 'Art'), 'junction');
+
+    const { status, stderr } = cli(root, join(root, 'out'));
+
+    expect(status, stderr).to.equal(0);
   });
 });

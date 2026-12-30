@@ -70,4 +70,17 @@ describe('PcxImage', (): void => {
       )
     ).to.throw('Truncated');
   });
+
+  it('refuses a size its data could not fill, before making room for it', (): void => {
+    const bytes = pcx(8, 8, () => 1);
+
+    // 65,535 by 65,535.
+    bytes.set([254, 255, 254, 255], 8);
+    bytes.set([255, 255], 66);
+
+    const before = process.memoryUsage().arrayBuffers;
+
+    expect(() => PcxImage.fromBytes(bytes)).to.throw('Truncated');
+    expect(process.memoryUsage().arrayBuffers - before).to.be.lessThan(1e6);
+  });
 });

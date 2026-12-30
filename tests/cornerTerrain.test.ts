@@ -52,12 +52,13 @@ describe('cornerPictures', (): void => {
       'terrain/corners/desert-grassland-coast/0022',
       'terrain/corners/desert-plains-coast/0022',
     ]);
-    // Grassland is there twice on its own sheet.
+    // Grassland is there twice on its own sheet, but the game only uses it
+    //  beside coast where at least one corner is the first.
     expect(
-      cornerPictures(['coast', 'coast', 'coast', 'grassland']).filter((name) =>
-        name.includes('grassland-grassland')
-      )
-    ).to.have.length(2);
+      cornerPictures(['coast', 'coast', 'grassland', 'grassland'])
+        .filter((name) => name.includes('grassland-grassland'))
+        .map((name) => name.slice(-4))
+    ).to.deep.equal(['2200', '2201', '2210']);
   });
 
   it("keeps to the game's sheet for one terrain at every corner", (): void => {
@@ -129,13 +130,52 @@ describe('composeCorners', (): void => {
     }
   });
 
-  it('uses the art for an edge the sheets have', (): void => {
-    const composed = composeCorners(
-      ['desert', 'desert', 'plains', 'tundra'],
-      sprite
-    );
+  it('uses the art for an edge the sheets have, the right way round', (): void => {
+    // Pictures that shade evenly from corner to corner, so that one turned the
+    //  wrong way shows.
+    const shaded = (name: string): Sprite => {
+        const flat = sprite(name),
+          [, , sheet, digits] = name.split('/'),
+          { terrains } = cornerSheets.find(({ name }) => name === sheet)!,
+          [north, west, east, south] = [...digits].map(
+            (digit) => shades[terrains[Number(digit)]]
+          );
 
-    // The north-east edge is desert to plains: 250 here.
-    expect(pixelAt(composed, 95, 16)[0]).to.be.greaterThan(230);
+        for (let y = 0; y < 64; y++) {
+          for (let x = 0; x < 128; x++) {
+            const across = (y + 0.5) / 64 + (x - 63.5) / 128,
+              down = (y + 0.5) / 64 - (x - 63.5) / 128,
+              shade =
+                (north * (1 - across) + east * across) * (1 - down) +
+                (west * (1 - across) + south * across) * down;
+
+            flat.data.fill(shade, (y * 128 + x) * 4, (y * 128 + x) * 4 + 3);
+          }
+        }
+
+        return flat;
+      },
+      { coast, desert, grassland, plains } = shades,
+      composed = composeCorners(
+        ['desert', 'plains', 'grassland', 'coast'],
+        shaded
+      );
+
+    // A quarter and three quarters of the way along each edge.
+    [
+      [79, 9, desert, grassland],
+      [111, 25, grassland, desert],
+      [48, 9, desert, plains],
+      [16, 25, plains, desert],
+      [16, 39, plains, coast],
+      [48, 55, coast, plains],
+      [111, 39, grassland, coast],
+      [79, 55, coast, grassland],
+    ].forEach(([x, y, near, far]) =>
+      expect(pixelAt(composed, x, y)[0], `${x}, ${y}`).to.be.closeTo(
+        near * 0.75 + far * 0.25,
+        8
+      )
+    );
   });
 });

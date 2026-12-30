@@ -37,8 +37,8 @@ const uniformSheets = {
     sea: 'sea-sea-sea',
 };
 const CORNERS = 'terrain/corners/';
-// Every picture that has these terrains at its corners. The game takes any one
-//  of them at random. Empty when no sheet has all of them.
+// Every picture the game would use for these terrains, of which it takes any
+//  one at random. Empty when no sheet has all of them.
 const cornerPictures = (corners) => {
     const uniform = corners.every((terrain) => terrain === corners[0])
         ? uniformSheets[corners[0]]
@@ -47,6 +47,11 @@ const cornerPictures = (corners) => {
         .filter(({ name }) => uniform === undefined || name === uniform)
         .flatMap(({ name, terrains }) => corners
         .reduce((all, corner) => all.flatMap((digits) => terrains.flatMap((terrain, digit) => terrain === corner ? [digits + digit] : [])), [''])
+        // The sheet with grassland twice is only used, beside coast, where at
+        //  least one corner is its first grassland.
+        .filter((digits) => uniform !== undefined ||
+        terrains[0] !== terrains[1] ||
+        digits.includes('0'))
         .map((digits) => `${CORNERS}${name}/${digits}`));
 };
 exports.cornerPictures = cornerPictures;

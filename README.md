@@ -27,7 +27,7 @@ Each sheet has the 81 ways three terrains can meet there. Pictures are named by 
 
 I checked this against every tile of the 91 maps that come with the game, 894,194 of them. For all 879,570 where the four tiles are certain, the picture is the one this rule gives. The others are in the first two rows, where there is no tile to the north, and at the map's east and west edges.
 
-- `cornerPictures` gives every picture that fits four terrains. Where there are several, the game takes one at random.
+- `cornerPictures` gives every picture the game uses for four terrains. Where there are several, it takes one at random. The sheets have 14 more, of grassland and coast, that none of the maps use.
 - Some corners have no picture: tundra beside desert or plains, land beside sea or ocean, and four terrains at once. Civ3's maps never have them, but other games' do. `composeCorners` draws one from the pictures there are, and it meets the pictures beside it.
 - For a game with only one kind of water, treat each water tile that touches land, diagonally included, as coast. The shore is then drawn from the sheets rather than composed.
 

@@ -59,8 +59,15 @@ export class PcxImage implements IndexedImage {
       throw new TypeError('Truncated PCX file: no 256-colour palette.');
     }
 
-    const pixels = new Uint8Array(width * height),
-      total = bytesPerLine * height;
+    const total = bytesPerLine * height;
+
+    // Two bytes make 63 pixels at most, so a header that claims more is refused
+    //  before any room is made for it.
+    if (total > Math.ceil((paletteStart - 1 - HEADER) / 2) * 63) {
+      throw new TypeError('Truncated PCX file.');
+    }
+
+    const pixels = new Uint8Array(width * height);
 
     // A line can be padded, and a run can go on into the next line, so this
     //  counts along the padded lines and keeps only what is inside the image.

@@ -63,4 +63,49 @@ describe('findFiles', (): void => {
     expect(found.animation('slave', 'Run.flc')).to.equal(undefined);
     expect(found.palettes).to.have.length(2);
   });
+
+  it("takes Play the World's file ahead of the original's", (): void => {
+    const { sheets } = findFiles(
+      [
+        'Art/Terrain/xtgc.pcx',
+        'Art/resources.pcx',
+        'civ3PTW/Art/resources.pcx',
+      ],
+      data
+    );
+
+    expect(sheets['Art/resources.pcx']).to.equal('civ3PTW/Art/resources.pcx');
+  });
+
+  it('takes the shallowest game, then the one with more expansions', (): void => {
+    const root = (...paths: string[]) =>
+      findFiles(paths, data).sheets['Art/Terrain/xtgc.pcx'];
+
+    expect(
+      root(
+        'old/bak/Art/Terrain/xtgc.pcx',
+        'Civilization III Complete/Art/Terrain/xtgc.pcx'
+      )
+    ).to.equal('Civilization III Complete/Art/Terrain/xtgc.pcx');
+    expect(
+      root(
+        'Games/A/Art/Terrain/xtgc.pcx',
+        'Games/B/Art/Terrain/xtgc.pcx',
+        'Games/B/Conquests/Art/resources.pcx'
+      )
+    ).to.equal('Games/B/Art/Terrain/xtgc.pcx');
+  });
+
+  it('finds a unit whatever its folder is called', (): void => {
+    expect(
+      findFiles(
+        [
+          'Art/Terrain/xtgc.pcx',
+          'Art/Units/Constructor/constructor.ini',
+          'Art/Units/__proto__/__proto__.ini',
+        ],
+        data
+      ).units
+    ).to.have.all.keys('constructor', '__proto__');
+  });
 });

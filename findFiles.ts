@@ -25,15 +25,27 @@ export type FoundFiles = {
 //  any folder, as long as it is the same one.
 export const findFiles = (paths: string[], data: ExtractData): FoundFiles => {
   const normalised = new Map(paths.map((path) => [normalise(path), path])),
-    // The game's folder is the one that holds the ground's first sheet.
+    depth = (path: string) => path.split('/').length,
+    expansions = (path: string) =>
+      editions.filter(
+        (edition) =>
+          edition !== '' &&
+          [...normalised.keys()].some((key) =>
+            key.startsWith(`${path}${edition}art/`)
+          )
+      ).length,
+    // The game's folder is the one that holds the ground's first sheet. A copy
+    //  deeper down is a backup or a scenario's, and of two games side by side
+    //  the one with more expansions is taken.
     root = [...normalised.keys()]
       .filter((path) => /(^|\/)art\/terrain\/xtgc\.pcx$/.test(path))
       .map((path) => path.slice(0, -'art/terrain/xtgc.pcx'.length))
-      .sort((a, b) => a.length - b.length)[0],
+      .sort((a, b) => depth(a) - depth(b) || expansions(b) - expansions(a))[0],
     sheets: { [file: string]: string } = {},
     missing: string[] = [],
     palettes: string[] = [],
-    units: { [name: string]: string } = {},
+    // Without a prototype, as a folder can have any name.
+    units: { [name: string]: string } = Object.create(null),
     newest = (file: string) => {
       const edition = editions.find((edition) =>
         normalised.has(root + edition + normalise(file))

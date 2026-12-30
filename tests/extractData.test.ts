@@ -47,4 +47,26 @@ describe('extract-data.json', (): void => {
         .map(([file]) => file)
     ).to.have.length(9);
   });
+
+  it('cuts no part of a sheet twice', (): void => {
+    Object.entries(files).forEach(([file, { grids }]) => {
+      const boxes = grids.map((grid) => ({
+        sheet: String(grid.sheet),
+        top: grid.y ?? 0,
+        bottom:
+          (grid.y ?? 0) +
+          Math.ceil(cellNames(grid, 825).length / grid.columns) *
+            (grid.stepY ?? grid.height),
+      }));
+
+      // Every block starts at the left, so they can only overlap downwards.
+      boxes.forEach((a, i) =>
+        boxes.slice(i + 1).forEach((b) => {
+          if (a.sheet === b.sheet) {
+            expect(a.bottom <= b.top || b.bottom <= a.top, file).to.equal(true);
+          }
+        })
+      );
+    });
+  });
 });

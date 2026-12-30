@@ -61,7 +61,8 @@ export const readUnitAnimations = (ini: string): { [name: string]: string } => {
       entry &&
       section === 'animations' &&
       /\.flc$/i.test(entry[2]) &&
-      entry[1].toLowerCase() !== '__proto__'
+      // The name becomes part of a path, so it can't be allowed to be one.
+      /^[a-z0-9][a-z0-9 _-]*$/i.test(entry[1])
     ) {
       animations[entry[1].toLowerCase()] = entry[2];
     }
