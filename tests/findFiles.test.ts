@@ -108,4 +108,29 @@ describe('findFiles', (): void => {
       ).units
     ).to.have.all.keys('constructor', '__proto__');
   });
+
+  it('keeps the place of a palette that is missing', (): void => {
+    expect(
+      findFiles(
+        [
+          'Art/Terrain/xtgc.pcx',
+          'Art/Units/Palettes/ntp00.pcx',
+          'Art/Units/Palettes/ntp02.pcx',
+        ],
+        data
+      ).palettes.map((path) => path ?? null)
+    ).to.deep.equal([
+      'Art/Units/Palettes/ntp00.pcx',
+      null,
+      'Art/Units/Palettes/ntp02.pcx',
+    ]);
+  });
+
+  it('leaves out a unit whose name would be a path', (): void => {
+    expect(
+      Object.keys(
+        findFiles(['Art/Terrain/xtgc.pcx', 'Art/Units/..\\...ini'], data).units
+      )
+    ).to.deep.equal([]);
+  });
 });

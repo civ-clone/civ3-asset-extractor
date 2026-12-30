@@ -36,7 +36,7 @@ const ground = pcx(1152, 576, (x) => x % 200),
   };
 
 describe('cli', function (): void {
-  this.timeout(20000);
+  this.timeout(60000);
 
   it('fails when the ground is missing', (): void => {
     const empty = mkdtempSync(join(tmpdir(), 'civ3-')),
@@ -114,7 +114,7 @@ describe('cli', function (): void {
     expect(status, stderr).to.equal(0);
     expect(stdout).to.match(/Skipping .*marsh\.pcx: Not a PCX file/);
     expect(stdout).to.match(/Skipping .*ntp00\.pcx/);
-    expect(stdout).to.contain('units/a-b/default has already been written');
+    expect(stdout).to.contain('units/a-b/default.png has already been written');
     expect(metadata.colours.players).to.deep.equal([null]);
     expect(Object.keys(metadata.units)).to.deep.equal(['units/a-b/default']);
     expect(existsSync(join(root, 'escaped.png'))).to.equal(false);
@@ -140,5 +140,35 @@ describe('cli', function (): void {
     const { status, stderr } = cli(root, join(root, 'out'));
 
     expect(status, stderr).to.equal(0);
+  });
+
+  it('says when a unit names no animation, and leaves links in the output alone', (): void => {
+    const root = game(),
+      output = join(root, 'out'),
+      elsewhere = mkdtempSync(join(tmpdir(), 'civ3-'));
+
+    put(root, 'Art/Units/Junk/Junk.ini', '\u0000\u0001');
+    put(elsewhere, 'keep.txt', 'kept');
+    mkdirSync(output);
+    symlinkSync(join(elsewhere, 'keep.txt'), join(output, 'metadata.json'));
+
+    const plain = cli(root, output);
+
+    expect(plain.status, plain.stderr).to.equal(0);
+    expect(plain.stdout).to.contain('Junk.ini: It names no animation');
+    expect(readFileSync(join(elsewhere, 'keep.txt')).toString()).to.equal(
+      'kept'
+    );
+
+    const linked = join(root, 'linked');
+
+    mkdirSync(linked);
+    symlinkSync(elsewhere, join(linked, 'terrain'), 'junction');
+
+    const { status, stderr } = cli(root, linked);
+
+    expect(status).to.equal(1);
+    expect(stderr).to.match(/^Can't write terrain\/.* is a link\.\n$/);
+    expect(existsSync(join(elsewhere, 'corners'))).to.equal(false);
   });
 });

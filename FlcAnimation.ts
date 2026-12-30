@@ -12,7 +12,10 @@ const HEADER = 128,
   LITERAL = 16,
   // The game's largest animation has 14 million pixels in all its frames. This
   //  keeps a damaged file from asking for gigabytes.
-  MAXIMUM_PIXELS = 1 << 26;
+  MAXIMUM_PIXELS = 1 << 26,
+  // It has 168 frames at most, and no more than two chunks in each.
+  MAXIMUM_FRAMES = 4096,
+  MAXIMUM_CHUNKS = 64;
 
 export class FlcFrame implements IndexedImage {
   #height: number;
@@ -101,7 +104,7 @@ export class FlcAnimation {
       throw new TypeError("An FLC without Civ3's header.");
     }
 
-    if (width * height * wanted > MAXIMUM_PIXELS) {
+    if (wanted > MAXIMUM_FRAMES || width * height * wanted > MAXIMUM_PIXELS) {
       throw new TypeError(
         `An FLC of ${wanted} ${width}×${height} frames is too large.`
       );
@@ -124,6 +127,10 @@ export class FlcAnimation {
       if (reader.uint16(offset + 4) === FRAME) {
         const chunks = reader.uint16(offset + 6),
           end = offset + size;
+
+        if (chunks > MAXIMUM_CHUNKS) {
+          throw new TypeError('Corrupt FLC frame.');
+        }
 
         for (let i = 0, start = offset + 16; i < chunks; i++) {
           const type = reader.uint16(start + 4),
@@ -204,8 +211,13 @@ export class FlcAnimation {
     let offset = 0;
 
     if (type === PALETTE) {
-      const next = palette.slice(),
-        packets = reader.uint16(0);
+      const packets = reader.uint16(0);
+
+      if (packets === 0) {
+        return palette;
+      }
+
+      const next = palette.slice();
 
       offset = 2;
 

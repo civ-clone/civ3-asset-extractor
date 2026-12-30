@@ -5,7 +5,7 @@ export type FoundFiles = {
     [file: string]: string;
   };
   missing: string[];
-  palettes: string[];
+  palettes: (string | undefined)[];
   units: {
     [name: string]: string;
   };

@@ -12,10 +12,18 @@ describe('readUnitAnimations', (): void => {
     ).to.deep.equal({ default: 'A Default.flc', run: '..\\Other\\Run.FLC' });
   });
 
+  it('reads a long line of spaces in no time', function (): void {
+    this.timeout(1000);
+
+    expect(
+      readUnitAnimations(`[Animations]\n${' '.repeat(100000)}\nRUN=a.flc`)
+    ).to.deep.equal({ run: 'a.flc' });
+  });
+
   it('leaves out a name that would be a path', (): void => {
     expect(
       readUnitAnimations(
-        '[Animations]\n../../out=a.flc\n..\\..\\out=a.flc\n..=a.flc\nC:=a.flc\n__proto__=a.flc\nATTACK1=a.flc\n'
+        '[Animations]\n../../out=a.flc\n..\\..\\out=a.flc\n..=a.flc\nC:=a.flc\n__proto__=a.flc\nnul=a.flc\nATTACK1=a.flc\n'
       )
     ).to.deep.equal({ attack1: 'a.flc' });
   });

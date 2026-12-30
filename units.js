@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.extractAnimation = exports.readUnitAnimations = exports.directions = void 0;
 const FlcAnimation_1 = require("./FlcAnimation");
+const safeName_1 = require("./lib/safeName");
 const playerColours_1 = require("./playerColours");
 // The game's own order.
 exports.directions = ['sw', 's', 'se', 'e', 'ne', 'n', 'nw', 'w'];
@@ -26,16 +27,16 @@ const readUnitAnimations = (ini) => {
     const animations = {};
     let section = '';
     ini.split(/\r\n|\r|\n/).forEach((line) => {
-        const heading = line.match(/^\s*\[(.+?)\]/), entry = line.match(/^\s*([^=;]+?)\s*=\s*(.+?)\s*$/);
+        const heading = line.match(/^\s*\[(.+?)\]/), equals = line.indexOf('='), name = line.slice(0, Math.max(0, equals)).trim(), file = line.slice(equals + 1).trim();
         if (heading) {
             section = heading[1].toLowerCase();
         }
-        else if (entry &&
-            section === 'animations' &&
-            /\.flc$/i.test(entry[2]) &&
+        else if (section === 'animations' &&
+            /\.flc$/i.test(file) &&
             // The name becomes part of a path, so it can't be allowed to be one.
-            /^[a-z0-9][a-z0-9 _-]*$/i.test(entry[1])) {
-            animations[entry[1].toLowerCase()] = entry[2];
+            /^[a-z0-9][a-z0-9 _-]*$/i.test(name) &&
+            (0, safeName_1.isSafeName)(name)) {
+            animations[name.toLowerCase()] = file;
         }
     });
     return animations;

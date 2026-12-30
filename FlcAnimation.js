@@ -20,7 +20,9 @@ const HEADER = 128, FLC = 0xaf12, FRAME = 0xf1fa,
 PALETTE = 4, DELTA = 7, BLACK = 13, RUNS = 15, LITERAL = 16, 
 // The game's largest animation has 14 million pixels in all its frames. This
 //  keeps a damaged file from asking for gigabytes.
-MAXIMUM_PIXELS = 1 << 26;
+MAXIMUM_PIXELS = 1 << 26, 
+// It has 168 frames at most, and no more than two chunks in each.
+MAXIMUM_FRAMES = 4096, MAXIMUM_CHUNKS = 64;
 class FlcFrame {
     constructor(width, height, palette, pixels) {
         _FlcFrame_height.set(this, void 0);
@@ -80,7 +82,7 @@ class FlcAnimation {
         if (width < 1 || height < 1 || directions < 1 || framesPerDirection < 1) {
             throw new TypeError("An FLC without Civ3's header.");
         }
-        if (width * height * wanted > MAXIMUM_PIXELS) {
+        if (wanted > MAXIMUM_FRAMES || width * height * wanted > MAXIMUM_PIXELS) {
             throw new TypeError(`An FLC of ${wanted} ${width}×${height} frames is too large.`);
         }
         const pixels = new Uint8Array(width * height);
@@ -94,6 +96,9 @@ class FlcAnimation {
             // Other chunks, such as the preview image, sit between the frames.
             if (reader.uint16(offset + 4) === FRAME) {
                 const chunks = reader.uint16(offset + 6), end = offset + size;
+                if (chunks > MAXIMUM_CHUNKS) {
+                    throw new TypeError('Corrupt FLC frame.');
+                }
                 for (let i = 0, start = offset + 16; i < chunks; i++) {
                     const type = reader.uint16(start + 4), 
                     // Most of Civ3's files have rubbish for a palette's size, so it is
@@ -158,7 +163,11 @@ _a = FlcAnimation, _FlcAnimation_canvas = new WeakMap(), _FlcAnimation_duration 
     };
     let offset = 0;
     if (type === PALETTE) {
-        const next = palette.slice(), packets = reader.uint16(0);
+        const packets = reader.uint16(0);
+        if (packets === 0) {
+            return palette;
+        }
+        const next = palette.slice();
         offset = 2;
         for (let i = 0, entry = 0; i < packets; i++) {
             entry += reader.uint8(offset);

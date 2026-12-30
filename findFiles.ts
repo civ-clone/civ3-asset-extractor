@@ -1,4 +1,5 @@
 import { ExtractData } from './extractSprites';
+import { isSafeName } from './lib/safeName';
 
 // Conquests and Play the World add to the game's own folders, and a file of
 //  theirs replaces one of the same name. Newest first.
@@ -10,8 +11,8 @@ export type FoundFiles = {
   // The path as given, by the path in `extract-data.json`.
   sheets: { [file: string]: string };
   missing: string[];
-  // Each player's palette, in order.
-  palettes: string[];
+  // Each player's palette, in order, or `undefined` for one that isn't there.
+  palettes: (string | undefined)[];
   // Each unit's `.INI`, by its folder's name.
   units: { [name: string]: string };
   // Finds the file a unit's `.INI` names, whatever the case of its name. It can
@@ -25,25 +26,38 @@ export type FoundFiles = {
 //  any folder, as long as it is the same one.
 export const findFiles = (paths: string[], data: ExtractData): FoundFiles => {
   const normalised = new Map(paths.map((path) => [normalise(path), path])),
-    depth = (path: string) => path.split('/').length,
-    expansions = (path: string) =>
-      editions.filter(
-        (edition) =>
-          edition !== '' &&
-          [...normalised.keys()].some((key) =>
-            key.startsWith(`${path}${edition}art/`)
-          )
-      ).length,
-    // The game's folder is the one that holds the ground's first sheet. A copy
+    // The expansions beside each folder's `Art`.
+    expansions = new Map<string, Set<string>>();
+
+  [...normalised.keys()].forEach((key) => {
+    const [, folder, edition] =
+      key.match(/^(.*\/)?(conquests|civ3ptw)\/art\//) ?? [];
+
+    if (edition !== undefined) {
+      expansions.set(
+        folder ?? '',
+        (expansions.get(folder ?? '') ?? new Set()).add(edition)
+      );
+    }
+  });
+
+  const // The game's folder is the one that holds the ground's first sheet. A copy
     //  deeper down is a backup or a scenario's, and of two games side by side
     //  the one with more expansions is taken.
     root = [...normalised.keys()]
       .filter((path) => /(^|\/)art\/terrain\/xtgc\.pcx$/.test(path))
       .map((path) => path.slice(0, -'art/terrain/xtgc.pcx'.length))
-      .sort((a, b) => depth(a) - depth(b) || expansions(b) - expansions(a))[0],
+      .map((path) => ({
+        path,
+        depth: path.split('/').length,
+        expansions: expansions.get(path)?.size ?? 0,
+      }))
+      .sort(
+        (a, b) => a.depth - b.depth || b.expansions - a.expansions
+      )[0]?.path,
     sheets: { [file: string]: string } = {},
     missing: string[] = [],
-    palettes: string[] = [],
+    palettes: (string | undefined)[] = [],
     // Without a prototype, as a folder can have any name.
     units: { [name: string]: string } = Object.create(null),
     newest = (file: string) => {
@@ -76,16 +90,18 @@ export const findFiles = (paths: string[], data: ExtractData): FoundFiles => {
     }
   });
 
-  for (let player = 0; ; player++) {
+  for (let player = 0; player < 100; player++) {
     const path = newest(
       `Art/Units/Palettes/ntp${String(player).padStart(2, '0')}.pcx`
     );
 
-    if (path === undefined) {
-      break;
-    }
+    if (path !== undefined) {
+      while (palettes.length < player) {
+        palettes.push(undefined);
+      }
 
-    palettes.push(path);
+      palettes.push(path);
+    }
   }
 
   editions.forEach((edition) => {
@@ -97,7 +113,7 @@ export const findFiles = (paths: string[], data: ExtractData): FoundFiles => {
         : [];
 
       // A folder can hold a spare `.INI` as well as the unit's own.
-      if (file === `${unit}.ini` && rest.length === 0) {
+      if (file === `${unit}.ini` && rest.length === 0 && isSafeName(unit)) {
         units[unit] ??= path;
       }
     });

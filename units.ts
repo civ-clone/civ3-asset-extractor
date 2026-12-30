@@ -1,6 +1,7 @@
 import FlcAnimation from './FlcAnimation';
 import { IndexedImage } from './IndexedImage';
 import { Sprite } from './extractSprites';
+import { isSafeName } from './lib/safeName';
 import { playerColour } from './playerColours';
 
 // The game's own order.
@@ -53,18 +54,20 @@ export const readUnitAnimations = (ini: string): { [name: string]: string } => {
 
   ini.split(/\r\n|\r|\n/).forEach((line) => {
     const heading = line.match(/^\s*\[(.+?)\]/),
-      entry = line.match(/^\s*([^=;]+?)\s*=\s*(.+?)\s*$/);
+      equals = line.indexOf('='),
+      name = line.slice(0, Math.max(0, equals)).trim(),
+      file = line.slice(equals + 1).trim();
 
     if (heading) {
       section = heading[1].toLowerCase();
     } else if (
-      entry &&
       section === 'animations' &&
-      /\.flc$/i.test(entry[2]) &&
+      /\.flc$/i.test(file) &&
       // The name becomes part of a path, so it can't be allowed to be one.
-      /^[a-z0-9][a-z0-9 _-]*$/i.test(entry[1])
+      /^[a-z0-9][a-z0-9 _-]*$/i.test(name) &&
+      isSafeName(name)
     ) {
-      animations[entry[1].toLowerCase()] = entry[2];
+      animations[name.toLowerCase()] = file;
     }
   });
 

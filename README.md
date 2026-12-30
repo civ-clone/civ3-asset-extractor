@@ -4,14 +4,14 @@ Extracts the map graphics, resources, cities and units from a copy of Civilizati
 
 Run:
 
-- `npx civ3-asset-extractor <Civilization III directory> [output directory]` (or `node cli.js …` in a checkout)
+- `npx github:civ-clone/civ3-asset-extractor <Civilization III directory> [output directory]` (or `node cli.js …` in a checkout)
 - Add `--animations` for every frame of every animation, about 900 sheets, rather than one picture of each unit in each direction.
 
 This writes the sprites and a `metadata.json` holding the players' colours and each unit's frame size, frame count, timing and position.
 
 Only the nine sheets of the original game's ground are needed. Any other sheet that isn't there is skipped, so the original game alone works. Where an edition has its own version of a file, the newest one is taken: Conquests', then Play the World's, then the original.
 
-Nothing but `cli.ts` and `lib/encodePng.ts` depends on Node, so a browser can use the rest: `findFiles` picks the files to read from a list of paths, such as a folder input's `webkitRelativePath`s, and `extractSprites` and `extractAnimation` return RGBA data that goes straight into `ImageData`. `extract-data.json` describes where each sprite is on the sheets.
+Nothing but `cli.ts` and what only it uses (`lib/encodePng.ts`, `lib/listFiles.ts` and `lib/Output.ts`) depends on Node, so a browser can use the rest: `findFiles` picks the files to read from a list of paths, such as a folder input's `webkitRelativePath`s, and `extractSprites` and `extractAnimation` return RGBA data that goes straight into `ImageData`. `extract-data.json` describes where each sprite is on the sheets.
 
 ## The ground is drawn by corners
 

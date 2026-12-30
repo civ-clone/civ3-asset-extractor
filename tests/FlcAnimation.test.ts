@@ -144,4 +144,25 @@ describe('FlcAnimation', (): void => {
       )
     ).to.throw('Corrupt FLC palette');
   });
+
+  it('refuses more frames or chunks than any animation has', (): void => {
+    expect(() =>
+      FlcAnimation.fromBytes(flc(1, 1, [[], []], { perDirection: 5000 }))
+    ).to.throw('too large');
+    expect(() =>
+      FlcAnimation.fromBytes(
+        flc(3, 2, [Array.from({ length: 65 }, () => chunk(13, [])), []])
+      )
+    ).to.throw('Corrupt FLC frame');
+  });
+
+  it('keeps one palette until it changes', (): void => {
+    const animation = FlcAnimation.fromBytes(
+      flc(3, 2, [[paletteChunk()], [chunk(4, [0, 0])], []])
+    );
+
+    expect(animation.frame(0, 1).palette()).to.equal(
+      animation.frame(0, 0).palette()
+    );
+  });
 });
