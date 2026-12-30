@@ -1,0 +1,1287 @@
+{
+  "files": {
+    "Art/Terrain/xtgc.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/tundra-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["tundra", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/xpgc.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/plains-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["plains", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/xdgc.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/desert-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["desert", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/xdpc.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/desert-plains-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["desert", "plains", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/xdgp.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/desert-grassland-plains/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["desert", "grassland", "plains"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/xggc.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/grassland-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["grassland", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/wCSO.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/coast-sea-ocean/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["coast", "sea", "ocean"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/wSSS.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/sea-sea-sea/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["sea", "sea", "sea"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/wOOO.pcx": {
+      "grids": [
+        {
+          "path": "terrain/corners/ocean-ocean-ocean/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["ocean", "ocean", "ocean"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lxtgc.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/tundra-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["tundra", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lxpgc.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/plains-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["plains", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lxdgc.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/desert-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["desert", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lxdpc.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/desert-plains-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["desert", "plains", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lxdgp.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/desert-grassland-plains/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["desert", "grassland", "plains"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lxggc.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/grassland-grassland-coast/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["grassland", "grassland", "coast"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lwCSO.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/coast-sea-ocean/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["coast", "sea", "ocean"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lwSSS.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/sea-sea-sea/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["sea", "sea", "sea"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/lwOOO.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/corners/ocean-ocean-ocean/",
+          "width": 128,
+          "height": 64,
+          "columns": 9,
+          "names": {
+            "scheme": "corners",
+            "terrains": ["ocean", "ocean", "ocean"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/xhills.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/hills/plain/",
+          "width": 128,
+          "height": 72,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/hill forests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/hills/forest/",
+          "width": 128,
+          "height": 72,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/hill jungle.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/hills/jungle/",
+          "width": 128,
+          "height": 72,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/Mountains.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/mountains/plain/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/Mountains-snow.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/mountains/snow/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/mountain forests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/mountains/forest/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/mountain jungles.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/mountains/jungle/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/Volcanos.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/volcanos/plain/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/Volcanos-snow.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/volcanos/snow/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/Volcanos forests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/volcanos/forest/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/Volcanos jungles.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/volcanos/jungle/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/LMHills.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/hills/",
+          "width": 128,
+          "height": 72,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/LMMountains.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/mountains/",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/mtnRivers.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/rivers/source/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/deltaRivers.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/rivers/mouth/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/floodplains.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/flood-plains/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/grassland forests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/jungle/large-",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 8
+          },
+          "y": 0
+        },
+        {
+          "path": "terrain/jungle/small-",
+          "width": 128,
+          "height": 88,
+          "columns": 6,
+          "names": {
+            "scheme": "numbers",
+            "count": 12
+          },
+          "y": 176
+        },
+        {
+          "path": "terrain/forest/grassland/large-",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 8
+          },
+          "y": 352
+        },
+        {
+          "path": "terrain/forest/grassland/small-",
+          "width": 128,
+          "height": 88,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 10
+          },
+          "y": 528
+        },
+        {
+          "path": "terrain/forest/grassland/pines-",
+          "width": 128,
+          "height": 88,
+          "columns": 6,
+          "names": {
+            "scheme": "numbers",
+            "count": 12
+          },
+          "y": 704
+        }
+      ]
+    },
+    "Art/Terrain/plains forests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/forest/plains/large-",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 8
+          },
+          "y": 352
+        },
+        {
+          "path": "terrain/forest/plains/small-",
+          "width": 128,
+          "height": 88,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 10
+          },
+          "y": 528
+        },
+        {
+          "path": "terrain/forest/plains/pines-",
+          "width": 128,
+          "height": 88,
+          "columns": 6,
+          "names": {
+            "scheme": "numbers",
+            "count": 12
+          },
+          "y": 704
+        }
+      ]
+    },
+    "Art/Terrain/tundra forests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/forest/tundra/large-",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 8
+          },
+          "y": 352
+        },
+        {
+          "path": "terrain/forest/tundra/small-",
+          "width": 128,
+          "height": 88,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 10
+          },
+          "y": 528
+        },
+        {
+          "path": "terrain/forest/tundra/pines-",
+          "width": 128,
+          "height": 88,
+          "columns": 6,
+          "names": {
+            "scheme": "numbers",
+            "count": 12
+          },
+          "y": 704
+        }
+      ]
+    },
+    "Art/Terrain/LMForests.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/landmark/forest/large-",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 8
+          },
+          "y": 0
+        },
+        {
+          "path": "terrain/landmark/forest/small-",
+          "width": 128,
+          "height": 88,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 10
+          },
+          "y": 176
+        },
+        {
+          "path": "terrain/landmark/forest/pines-",
+          "width": 128,
+          "height": 88,
+          "columns": 6,
+          "names": {
+            "scheme": "numbers",
+            "count": 12
+          },
+          "y": 352
+        }
+      ]
+    },
+    "Art/Terrain/marsh.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/marsh/large-",
+          "width": 128,
+          "height": 88,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 8
+          },
+          "y": 0
+        },
+        {
+          "path": "terrain/marsh/small-",
+          "width": 128,
+          "height": 88,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 10
+          },
+          "y": 176
+        }
+      ]
+    },
+    "Art/Terrain/irrigation.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/irrigation/grassland/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/irrigation PLAINS.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/irrigation/plains/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/irrigation DESETT.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/irrigation/desert/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/irrigation TUNDRA.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/irrigation/tundra/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["nw", "ne", "sw", "se"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/roads.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/road/",
+          "width": 128,
+          "height": 64,
+          "columns": 16,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["ne", "e", "se", "s", "sw", "w", "nw", "n"]
+          }
+        }
+      ]
+    },
+    "Art/Terrain/railroads.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/railroad/",
+          "width": 128,
+          "height": 64,
+          "columns": 16,
+          "names": {
+            "scheme": "neighbours",
+            "bits": ["ne", "e", "se", "s", "sw", "w", "nw", "n"]
+          }
+        },
+        {
+          "path": "improvements/railroad/extra-",
+          "width": 128,
+          "height": 64,
+          "columns": 16,
+          "names": {
+            "scheme": "numbers",
+            "count": 16
+          },
+          "y": 1024
+        }
+      ]
+    },
+    "Art/Terrain/pollution.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/pollution/",
+          "width": 128,
+          "height": 64,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 25
+          }
+        }
+      ]
+    },
+    "Art/Terrain/craters.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/craters/",
+          "width": 128,
+          "height": 64,
+          "columns": 5,
+          "names": {
+            "scheme": "numbers",
+            "count": 25
+          }
+        }
+      ]
+    },
+    "Art/Terrain/waterfalls.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/waterfalls/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "names": {
+            "scheme": "numbers",
+            "count": 4
+          }
+        }
+      ]
+    },
+    "Art/Terrain/polarICEcaps-final.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/ice/",
+          "width": 128,
+          "height": 64,
+          "columns": 8,
+          "names": {
+            "scheme": "numbers",
+            "count": 32
+          }
+        }
+      ]
+    },
+    "Art/Terrain/tnt.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "terrain/details/",
+          "width": 128,
+          "height": 64,
+          "columns": 3,
+          "names": {
+            "scheme": "numbers",
+            "count": 18
+          }
+        }
+      ]
+    },
+    "Art/Terrain/goodyhuts.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "map/hut/",
+          "width": 128,
+          "height": 64,
+          "columns": 3,
+          "names": {
+            "scheme": "numbers",
+            "count": 9
+          }
+        }
+      ]
+    },
+    "Art/Terrain/TerrainBuildings.PCX": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/",
+          "width": 128,
+          "height": 64,
+          "columns": 3,
+          "sheet": [384, 256],
+          "names": [
+            "fortress/0",
+            "colony/0",
+            "barbarian-camp",
+            "fortress/1",
+            "colony/1",
+            "mine",
+            "fortress/2",
+            "colony/2",
+            null,
+            "fortress/3",
+            "colony/3",
+            null
+          ]
+        },
+        {
+          "path": "improvements/",
+          "width": 128,
+          "height": 64,
+          "columns": 4,
+          "sheet": [512, 256],
+          "names": [
+            "fortress/0",
+            "colony/0",
+            "barbarian-camp",
+            "barricade/0",
+            "fortress/1",
+            "colony/1",
+            "mine",
+            "barricade/1",
+            "fortress/2",
+            "colony/2",
+            null,
+            "barricade/2",
+            "fortress/3",
+            "colony/3",
+            "barbed-wire",
+            "barricade/3"
+          ]
+        }
+      ]
+    },
+    "Art/Terrain/x_airfields and detect.PCX": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "improvements/",
+          "width": 128,
+          "height": 64,
+          "columns": 2,
+          "names": ["airfield/ancient", "airfield/modern"]
+        },
+        {
+          "path": "improvements/",
+          "width": 128,
+          "height": 128,
+          "columns": 3,
+          "y": 64,
+          "names": [
+            "outpost/0",
+            "outpost/1",
+            "outpost/2",
+            "radar-tower",
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "Art/Terrain/x_victory.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "map/",
+          "width": 128,
+          "height": 64,
+          "columns": 1,
+          "names": ["victory-point"]
+        }
+      ]
+    },
+    "Art/Terrain/Territory.pcx": {
+      "optional": true,
+      "transparent": [1, 255],
+      "grids": [
+        {
+          "path": "map/border/",
+          "width": 128,
+          "height": 72,
+          "columns": 2,
+          "names": [
+            "nw-straight",
+            "nw-curved",
+            "ne-straight",
+            "ne-curved",
+            "sw-straight",
+            "sw-curved",
+            "se-straight",
+            "se-curved"
+          ]
+        }
+      ]
+    },
+    "Art/resources.pcx": {
+      "optional": true,
+      "grids": [
+        {
+          "path": "resources/",
+          "width": 50,
+          "height": 50,
+          "columns": 6,
+          "names": [
+            "horses",
+            "iron",
+            "saltpeter",
+            "coal",
+            "oil",
+            "rubber",
+            "aluminum",
+            "uranium",
+            "wines",
+            "furs",
+            "dyes",
+            "incense",
+            "spices",
+            "ivory",
+            "silks",
+            "gems",
+            "whales",
+            "game",
+            "fish",
+            "cattle",
+            "wheat",
+            "gold",
+            "tropical-fruit",
+            "oasis",
+            "sugar",
+            "tobacco"
+          ]
+        }
+      ]
+    },
+    "Art/Units/units_32.pcx": {
+      "optional": true,
+      "playerColours": true,
+      "grids": [
+        {
+          "path": "icons/units/",
+          "x": 1,
+          "y": 1,
+          "width": 32,
+          "height": 32,
+          "stepX": 33,
+          "stepY": 33,
+          "columns": 14,
+          "names": {
+            "scheme": "numbers"
+          }
+        }
+      ]
+    },
+    "Art/Cities/rAMER.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/american/",
+          "width": 167,
+          "height": 95,
+          "columns": 3,
+          "names": [
+            "ancient/town",
+            "ancient/city",
+            "ancient/metropolis",
+            "middle-ages/town",
+            "middle-ages/city",
+            "middle-ages/metropolis",
+            "industrial/town",
+            "industrial/city",
+            "industrial/metropolis",
+            "modern/town",
+            "modern/city",
+            "modern/metropolis"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/AMERWALL.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/american/",
+          "width": 167,
+          "height": 95,
+          "columns": 1,
+          "names": [
+            "ancient/walled",
+            "middle-ages/walled",
+            "industrial/walled",
+            "modern/walled"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/rASIAN.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/asian/",
+          "width": 167,
+          "height": 95,
+          "columns": 3,
+          "names": [
+            "ancient/town",
+            "ancient/city",
+            "ancient/metropolis",
+            "middle-ages/town",
+            "middle-ages/city",
+            "middle-ages/metropolis",
+            "industrial/town",
+            "industrial/city",
+            "industrial/metropolis",
+            "modern/town",
+            "modern/city",
+            "modern/metropolis"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/ASIANWALL.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/asian/",
+          "width": 167,
+          "height": 95,
+          "columns": 1,
+          "names": [
+            "ancient/walled",
+            "middle-ages/walled",
+            "industrial/walled",
+            "modern/walled"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/rEURO.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/european/",
+          "width": 167,
+          "height": 95,
+          "columns": 3,
+          "names": [
+            "ancient/town",
+            "ancient/city",
+            "ancient/metropolis",
+            "middle-ages/town",
+            "middle-ages/city",
+            "middle-ages/metropolis",
+            "industrial/town",
+            "industrial/city",
+            "industrial/metropolis",
+            "modern/town",
+            "modern/city",
+            "modern/metropolis"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/EUROWALL.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/european/",
+          "width": 167,
+          "height": 95,
+          "columns": 1,
+          "names": [
+            "ancient/walled",
+            "middle-ages/walled",
+            "industrial/walled",
+            "modern/walled"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/rMIDEAST.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/middle-eastern/",
+          "width": 167,
+          "height": 95,
+          "columns": 3,
+          "names": [
+            "ancient/town",
+            "ancient/city",
+            "ancient/metropolis",
+            "middle-ages/town",
+            "middle-ages/city",
+            "middle-ages/metropolis",
+            "industrial/town",
+            "industrial/city",
+            "industrial/metropolis",
+            "modern/town",
+            "modern/city",
+            "modern/metropolis"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/MIDEASTWALL.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/middle-eastern/",
+          "width": 167,
+          "height": 95,
+          "columns": 1,
+          "names": [
+            "ancient/walled",
+            "middle-ages/walled",
+            "industrial/walled",
+            "modern/walled"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/rROMAN.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/mediterranean/",
+          "width": 167,
+          "height": 95,
+          "columns": 3,
+          "names": [
+            "ancient/town",
+            "ancient/city",
+            "ancient/metropolis",
+            "middle-ages/town",
+            "middle-ages/city",
+            "middle-ages/metropolis",
+            "industrial/town",
+            "industrial/city",
+            "industrial/metropolis",
+            "modern/town",
+            "modern/city",
+            "modern/metropolis"
+          ]
+        }
+      ]
+    },
+    "Art/Cities/ROMANWALL.PCX": {
+      "optional": true,
+      "transparent": [255],
+      "grids": [
+        {
+          "path": "cities/mediterranean/",
+          "width": 167,
+          "height": 95,
+          "columns": 1,
+          "names": [
+            "ancient/walled",
+            "middle-ages/walled",
+            "industrial/walled",
+            "modern/walled"
+          ]
+        }
+      ]
+    }
+  }
+}
