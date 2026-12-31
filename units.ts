@@ -105,7 +105,7 @@ export const extractAnimation = (
     offset = animation.offset();
 
   let palette: unknown,
-    table = new Uint8ClampedArray(0);
+    table: Uint8ClampedArray = new Uint8ClampedArray(0);
 
   for (let direction = 0; direction < animation.directions(); direction++) {
     for (let number = 0; number < frames; number++) {
